@@ -175,7 +175,7 @@ FLOAT_LITERAL ::= [ INT_LITERAL ] "." INT_LITERAL [ EXPONENT ] [ FLOAT_SUFFIX ]
                 | INT_LITERAL "." [ INT_LITERAL ] [ EXPONENT ] [ FLOAT_SUFFIX ]
                 | INT_LITERAL [ FLOAT_SUFFIX ]
 
-ESC_SEQUENCE   ::= "\\" ( "n" | "r" | "t" | "b" | "f" | "'" | "\"" | "\\" )
+ESC_SEQUENCE   ::= "\\" ( "0", "a", "b", "t", "n", "v", "f", "r", "e" | "\"" | "'" | "\\" )
 STRING_LITERAL ::= "\"" { ESC_SEQUENCE | ~( "\"" | "\\" | "\n" | "\r" ) } "\""
 CHAR_LITERAL   ::= "'" ( ESC_SEQUENCE | ~( "'" | "\n" | "\r" | "\\" ) ) "'"
 
