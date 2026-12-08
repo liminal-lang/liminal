@@ -174,7 +174,9 @@ INT_LITERAL   ::=      DIGITS        { "'" DIGITS }        [ INT_SUFFIX ]
 
 FLOAT_LITERAL ::= [ DIGITS_WITH_SEPARATORS ] "."   DIGITS_WITH_SEPARATORS   [ EXPONENT ] [ FLOAT_SUFFIX ]
                 |   DIGITS_WITH_SEPARATORS   "." [ DIGITS_WITH_SEPARATORS ] [ EXPONENT ] [ FLOAT_SUFFIX ]
-                |   DIGITS_WITH_SEPARATORS                                              [ FLOAT_SUFFIX ]
+                |   DIGITS_WITH_SEPARATORS EXPONENT
+                |   DIGITS_WITH_SEPARATORS EXPONENT FLOAT_SUFFIX
+                |   DIGITS_WITH_SEPARATORS FLOAT_SUFFIX
 
 ESC_SEQUENCE   ::= "\\" ( "0", "a", "b", "t", "n", "v", "f", "r", "e" | "\"" | "'" | "\\" )
 STRING_LITERAL ::= "\"" { ESC_SEQUENCE | ~( "\"" | "\\" | "\n" | "\r" ) } "\""

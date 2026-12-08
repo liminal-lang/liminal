@@ -7,7 +7,7 @@
 # ------------------------
 compilationUnit ::= [ moduleDeclaration ] { declaration | implStatement }
 
-moduleDeclaration ::= MODULE [ genericExpression ] IDENTIFIER SEMI
+moduleDeclaration ::= MODULE [ genericDeclarator ] IDENTIFIER SEMI
 
 # -----------------
 # --- Statement ---
@@ -24,7 +24,7 @@ emptyStatement ::= SEMI
 
 expressionStatement ::= expression SEMI
 
-implStatement ::= IMPL genericExpression expression [ MATCH_ARROW expression ] LEFT_BRACE declaration { declaration | implStatement } RIGHT_BRACE
+implStatement ::= IMPL genericDeclarator expression [ MATCH_ARROW expression ] LEFT_BRACE declaration { declaration | implStatement } RIGHT_BRACE
 
 returnStatement ::= RETURN expression SEMI
 
@@ -289,11 +289,11 @@ rawTypeExpression ::= intrinsicTypeExpression
 # -------------
 mutability ::= CONST | VAR | COMPTIME
 
-tupleDestructure ::= LEFT_PAREN ( IDENTIFIER | UNDERSCORE ) { COMMA ( IDENTIFIER | UNDERSCORE )} [ COMMA ] RIGHT_PAREN
+tupleDestructure ::= LEFT_PAREN ( IDENTIFIER | UNDERSCORE ) { COMMA ( IDENTIFIER | UNDERSCORE ) } [ COMMA ] RIGHT_PAREN
 
-genericExpression ::= LESS IDENTIFIER COLON expression { COMMA IDENTIFIER COLON EXPRESSION } [ COMMA ] GREATER 
+genericDeclarator ::= LESS IDENTIFIER COLON expression { COMMA IDENTIFIER COLON EXPRESSION } [ COMMA ] GREATER 
 
-varDecl       ::= [ PUB | PERSIST ] varDeclarator EQ [ genericExpression ] ( expression | UNDEFINED ) SEMI
+varDecl       ::= [ PUB | PERSIST ] varDeclarator EQ [ genericDeclarator ] ( expression | UNDEFINED ) SEMI
 varDeclarator ::= mutability ( IDENTIFIER | tupleDestructure ) [ COLON expression ]
 
 declaration ::= discardDecl
