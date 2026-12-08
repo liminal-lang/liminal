@@ -163,7 +163,7 @@ HEX_DIGITS ::= HEX_DIGIT { HEX_DIGIT }
 
 DIGIT  ::= ( "0" ... "9" )
 DIGITS ::= DIGIT { DIGIT }
-DIGITS_WITH_SEPARATOR ::= DIGITS { "'" DIGITS } 
+DIGITS_WITH_SEPARATORS ::= DIGITS { "'" DIGITS } 
 
 EXPONENT ::= ( "e" | "E" ) [ ( "+" | "-" ) ] DIGITS
 
@@ -172,9 +172,9 @@ INT_LITERAL   ::=      DIGITS        { "'" DIGITS }        [ INT_SUFFIX ]
                 | "0o" OCTAL_DIGITS  { "'" OCTAL_DIGITS }  [ INT_SUFFIX ]
                 | "0x" HEX_DIGITS    { "'" HEX_DIGITS }    [ INT_SUFFIX ]
 
-FLOAT_LITERAL ::= [ DIGITS_WITH_SEPARATOR ] "."   DIGITS_WITH_SEPARATOR   [ EXPONENT ] [ FLOAT_SUFFIX ]
-                |   DIGITS_WITH_SEPARATOR   "." [ DIGITS_WITH_SEPARATOR ] [ EXPONENT ] [ FLOAT_SUFFIX ]
-                |   DIGITS_WITH_SEPARATOR                                              [ FLOAT_SUFFIX ]
+FLOAT_LITERAL ::= [ DIGITS_WITH_SEPARATORS ] "."   DIGITS_WITH_SEPARATORS   [ EXPONENT ] [ FLOAT_SUFFIX ]
+                |   DIGITS_WITH_SEPARATORS   "." [ DIGITS_WITH_SEPARATORS ] [ EXPONENT ] [ FLOAT_SUFFIX ]
+                |   DIGITS_WITH_SEPARATORS                                              [ FLOAT_SUFFIX ]
 
 ESC_SEQUENCE   ::= "\\" ( "0", "a", "b", "t", "n", "v", "f", "r", "e" | "\"" | "'" | "\\" )
 STRING_LITERAL ::= "\"" { ESC_SEQUENCE | ~( "\"" | "\\" | "\n" | "\r" ) } "\""
