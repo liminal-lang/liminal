@@ -166,10 +166,10 @@ DIGITS ::= DIGIT { DIGIT }
 
 EXPONENT ::= ( "e" | "E" ) [ ( "+" | "-" ) ] DIGITS
 
-INT_LITERAL   ::=      DIGITS        { [ "'" ] DIGITS }        [ INT_SUFFIX ]
-                | "0b" BINARY_DIGITS { [ "'" ] BINARY_DIGITS } [ INT_SUFFIX ]
-                | "0o" OCTAL_DIGITS  { [ "'" ] OCTAL_DIGITS }  [ INT_SUFFIX ]
-                | "0x" HEX_DIGITS    { [ "'" ] HEX_DIGITS }    [ INT_SUFFIX ]
+INT_LITERAL   ::=      DIGITS        { "'" DIGITS }        [ INT_SUFFIX ]
+                | "0b" BINARY_DIGITS { "'" BINARY_DIGITS } [ INT_SUFFIX ]
+                | "0o" OCTAL_DIGITS  { "'" OCTAL_DIGITS }  [ INT_SUFFIX ]
+                | "0x" HEX_DIGITS    { "'" HEX_DIGITS }    [ INT_SUFFIX ]
 
 FLOAT_LITERAL ::= [ INT_LITERAL ] "." INT_LITERAL [ EXPONENT ] [ FLOAT_SUFFIX ]
                 | INT_LITERAL "." [ INT_LITERAL ] [ EXPONENT ] [ FLOAT_SUFFIX ]
